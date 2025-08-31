@@ -10,7 +10,7 @@ public class ProductMapper {
         return new ProductDTO(
                 product.getId(),
                 product.getName(),
-                product.getDesc(),
+                product.getDescription(),
                 product.getPrice(),
                 product.getCategory().getId()
         );
@@ -20,7 +20,7 @@ public class ProductMapper {
         Product product=new Product();
         //product.setId(productDTO.getId());It'll automatically create
         product.setName(productDTO.getName());
-        product.setDesc(productDTO.getDesc());
+        product.setDescription(productDTO.getDescription());
         product.setPrice(productDTO.getPrice());
         product.setCategory(category);
         return product;

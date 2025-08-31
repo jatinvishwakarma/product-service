@@ -28,12 +28,12 @@ public class Product {
         this.name = name;
     }
 
-    public String getDesc() {
-        return desc;
+    public String getDescription() {
+        return description;
     }
 
-    public void setDesc(String desc) {
-        this.desc = desc;
+    public void setDescription(String description) {
+        this.description = description;
     }
 
     public Double getPrice() {
@@ -48,10 +48,10 @@ public class Product {
         return category;
     }
 
-    public Product(Long id, String name, String desc, Double price, Category category) {
+    public Product(Long id, String name, String description, Double price, Category category) {
         this.id = id;
         this.name = name;
-        this.desc = desc;
+        this.description = description;
         this.price = price;
         this.category = category;
     }
@@ -64,7 +64,7 @@ public class Product {
     }
 
     private String name;
-    private String desc;
+    private String description;
     private Double price;
     @ManyToOne
     @JoinColumn(name="category_id",nullable = false)
