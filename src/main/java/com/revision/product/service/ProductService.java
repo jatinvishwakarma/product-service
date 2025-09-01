@@ -3,6 +3,7 @@ package com.revision.product.service;
 import com.revision.product.dto.ProductDTO;
 import com.revision.product.entity.Category;
 import com.revision.product.entity.Product;
+import com.revision.product.exception.CategoryNotFound;
 import com.revision.product.mapper.ProductMapper;
 import com.revision.product.repository.CategoryRepository;
 import com.revision.product.repository.ProductRepository;
@@ -22,13 +23,13 @@ public class ProductService {
     private CategoryRepository categoryRepository;
 
     //create product
-    public ProductDTO createCatagory(ProductDTO productDTO){
+    public ProductDTO createProduct(ProductDTO productDTO){
         /*
         * productDto have name, desc, price, categoryID
         * */
         // we got the categoryID then we'll check first if this id is available in the database or not
         Category category=categoryRepository.findById(productDTO.getCategoryId())
-                .orElseThrow(() -> new RuntimeException("Category Not Found..."));
+                .orElseThrow(() -> new CategoryNotFound("Category Not Found..."));
 
         //then we use mapper to create the product with the productDTO
         Product product= ProductMapper.toProductEntity(productDTO,category);

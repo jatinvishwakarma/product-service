@@ -15,7 +15,10 @@ public class Category {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
     private String name;
-    @OneToMany(mappedBy = "category",cascade = CascadeType.ALL)
+    //cascade is use when we want to delete the category so it delete the product also without it if the product is present
+    // the category will not be deleted and we need to delete te product first then the
+    // category wit the help of cascade it automatically delete product first and then the category
+    @OneToMany(mappedBy = "category",cascade = CascadeType.ALL, fetch = FetchType.EAGER)
     private List<Product>products=new ArrayList<>();
 
     public Category(){

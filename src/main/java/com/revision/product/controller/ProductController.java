@@ -23,7 +23,7 @@ public class ProductController {
     //create product
     @PostMapping
     public ProductDTO createProduct(@RequestBody ProductDTO productDTO){
-        return productService.createCatagory(productDTO);
+        return productService.createProduct(productDTO);
     }
     //update product
     @PutMapping("{id}")
